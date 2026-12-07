@@ -21,7 +21,7 @@ Round 18 decomposes that neutral message to test whether blocking was driven by:
 *Notes:* `b` = repaired in control only; `c` = repaired in test group only. All five primary comparisons (`G2–G6` vs. `G0`) and five secondary comparisons (`G2–G6` vs. `G1`) use two-sided exact McNemar's tests with Holm–Bonferroni correction.
 
 ## Key Takeaways & Scope Limits
-- **Ruled out:** Pure text length, irrelevant UI remarks (`G3`), and length-matched state restatement (`G6`) did not significantly block self-repair.
+- **No significant blocking from length or restatement:** Pure text length, irrelevant UI remarks (`G3`, 50%, `p = 0.076`), and length-matched state restatement (`G6`, 50%, `p = 0.044`, n.s. after Holm α=0.025) did not significantly block self-repair (their ~6 pp gap vs. `G0` is on the same scale as the cross-run drift below).
 - **Independent triggers & position effect:** Removing the reporting prefix (`G2`, 15%) or removing the event (`G4`, 17%) each strongly suppressed repair; combining both at the start (`G1`, 5%) was strongest, while moving the message to the end (`G5`, 40%) mitigated but did not eliminate suppression.
 - **Cross-run baseline drift:** Under identical prompts and API `system_fingerprint`, `G0` dropped from `167/240` (Round 14) to `135/240` (Round 18, paired `p = 3.3e-06`). Because all 7 groups ran interleaved in the same batch, within-round comparisons remain valid, but absolute rates across dates should not be compared directly.
 - **Scope:** Single deterministic rule structure (two story skins), non-thinking mode on `deepseek-flash` (enabling thinking mode saturates this task at 98–100%).
@@ -34,6 +34,6 @@ python3 mcnemar_round18_felix.py
 ```
 
 ## AI Assistance & Transparency Disclosure
-- Experimental design choices, pre-registered criteria, API execution, and blind extraction spot-checks (`10/10` exact agreement in Round 18) were conducted by Minjian (Felix) Long.
-- Prompt-generation, API-runner, and primary summarization scripts used during data collection were drafted with AI assistance (Claude).
+- Experimental design choices, pre-specified criteria (fixed before each run), API execution, and blind extraction spot-checks (`10/10` exact agreement in Round 18) were conducted by Minjian (Felix) Long.
+- Prompt-generation, API-runner, and primary summarization/analysis scripts used during data collection were written with AI assistance (Claude). Error-type labels used in the companion Round 17 / Round 18 Block 0 error breakdowns were AI-generated (Claude) and blind spot-checked by me (`8/10` agreement).
 - `mcnemar_round18_felix.py` in this repository was written by me in Python (standard library only) to cross-verify all 11 paired 2×2 tables and exact McNemar `p`-values against the primary summary (exact 2×2 and 3-significant-digit match).
